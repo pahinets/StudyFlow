@@ -11,6 +11,7 @@ import {
 } from '../../../shared/lib/validators';
 import { Button, Dialog, Select, TextArea, TextField } from '../../../shared/ui';
 import { useAppStore, type Task } from '../../../store';
+import { MarkdownNoteField } from '../../notes/MarkdownNoteField/MarkdownNoteField';
 import styles from './TaskFormModal.module.css';
 
 interface TaskFormModalProps {
@@ -37,6 +38,7 @@ function TaskFormContent({ subjectId, editingTask, onClose }: InnerFormProps) {
 
   const [title, setTitle] = useState(editingTask?.title ?? '');
   const [description, setDescription] = useState(editingTask?.description ?? '');
+  const [notes, setNotes] = useState(editingTask?.notes ?? '');
   const [deadline, setDeadline] = useState(editingTask?.deadline ?? defaultDeadlineInput());
   const [status, setStatus] = useState<TaskStatus>(editingTask?.status ?? 'todo');
   const [maxPoints, setMaxPoints] = useState(
@@ -61,6 +63,7 @@ function TaskFormContent({ subjectId, editingTask, onClose }: InnerFormProps) {
       subjectId,
       title,
       description,
+      notes,
       deadline,
       status,
       points,
@@ -91,6 +94,7 @@ function TaskFormContent({ subjectId, editingTask, onClose }: InnerFormProps) {
       subjectId,
       title,
       description,
+      notes,
       deadline,
       status,
       maxPoints: trimmedMaxPoints.length > 0 ? Number(trimmedMaxPoints) : undefined,
@@ -220,6 +224,17 @@ function TaskFormContent({ subjectId, editingTask, onClose }: InnerFormProps) {
           setRepoUrl(event.target.value);
           if (errors.repoUrl) {
             setErrors((prev) => ({ ...prev, repoUrl: undefined }));
+          }
+        }}
+      />
+
+      <MarkdownNoteField
+        value={notes}
+        error={errors.notes}
+        onChange={(nextNotes) => {
+          setNotes(nextNotes);
+          if (errors.notes) {
+            setErrors((prev) => ({ ...prev, notes: undefined }));
           }
         }}
       />

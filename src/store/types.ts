@@ -29,6 +29,7 @@ export interface Task {
   subjectId: string;
   title: string;
   description?: string;
+  notes?: string;
   deadline: string;
   status: TaskStatus;
   points?: number;
@@ -42,6 +43,7 @@ export interface TaskInput {
   subjectId: string;
   title: string;
   description?: string;
+  notes?: string;
   deadline: string;
   status: TaskStatus;
   points?: number;

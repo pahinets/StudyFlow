@@ -6,6 +6,7 @@ export { ConfirmDialog } from './ConfirmDialog/ConfirmDialog';
 export { Dialog } from './Dialog/Dialog';
 export { EmptyState } from './EmptyState/EmptyState';
 export { Icon, type IconName } from './Icon/Icon';
+export { MarkdownPreview } from './MarkdownPreview/MarkdownPreview';
 export { PageLayout } from './PageLayout/PageLayout';
 export { ProgressBar } from './ProgressBar/ProgressBar';
 export { Select, type SelectOption } from './Select/Select';

@@ -18,7 +18,9 @@ export type IconName =
   | 'alert'
   | 'clock'
   | 'chevronLeft'
-  | 'chevronRight';
+  | 'chevronRight'
+  | 'note'
+  | 'search';
 
 interface IconProps {
   name: IconName;
@@ -60,6 +62,9 @@ const ICON_PATHS: Record<IconName, string> = {
     'M14.78 5.22a.75.75 0 0 1 0 1.06L9.06 12l5.72 5.72a.75.75 0 1 1-1.06 1.06l-6.25-6.25a.75.75 0 0 1 0-1.06l6.25-6.25a.75.75 0 0 1 1.06 0Z',
   chevronRight:
     'M9.22 5.22a.75.75 0 0 1 1.06 0l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 1 1-1.06-1.06L14.94 12 9.22 6.28a.75.75 0 0 1 0-1.06Z',
+  note: 'M5 3.75A1.75 1.75 0 0 1 6.75 2h7.69c.46 0 .91.18 1.24.51l3.81 3.81c.33.33.51.78.51 1.24v12.69A1.75 1.75 0 0 1 18.25 22H6.75A1.75 1.75 0 0 1 5 20.25V3.75ZM8.5 11a.75.75 0 0 0 0 1.5h7a.75.75 0 0 0 0-1.5h-7Zm0 4a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5h-5Z',
+  search:
+    'M10.5 3.5a7 7 0 1 0 4.35 12.48l4.08 4.09a.75.75 0 1 0 1.06-1.06l-4.08-4.09A7 7 0 0 0 10.5 3.5ZM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z',
 };
 
 export function Icon({ name, size = 20, className }: IconProps) {

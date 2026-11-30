@@ -6,6 +6,7 @@ export interface TasksSlice {
   addTask: (input: TaskInput) => Task;
   updateTask: (id: string, input: TaskInput) => void;
   setTaskStatus: (id: string, status: TaskStatus) => void;
+  setTaskNotes: (id: string, notes: string) => void;
   deleteTask: (id: string) => void;
 }
 
@@ -23,6 +24,7 @@ export const createTasksSlice: StateCreator<TasksSlice, [], [], TasksSlice> = (s
   addTask: (input) => {
     const now = new Date().toISOString();
     const description = normalizeOptionalText(input.description);
+    const notes = normalizeOptionalText(input.notes);
     const repoUrl = normalizeOptionalText(input.repoUrl);
     const points = normalizeOptionalNumber(input.points);
     const maxPoints = normalizeOptionalNumber(input.maxPoints);
@@ -32,6 +34,7 @@ export const createTasksSlice: StateCreator<TasksSlice, [], [], TasksSlice> = (s
       subjectId: input.subjectId,
       title: input.title.trim(),
       ...(description !== undefined ? { description } : {}),
+      ...(notes !== undefined ? { notes } : {}),
       deadline: input.deadline.trim(),
       status: input.status,
       ...(points !== undefined ? { points } : {}),
@@ -59,11 +62,14 @@ export const createTasksSlice: StateCreator<TasksSlice, [], [], TasksSlice> = (s
         if (task.id !== id) {
           return task;
         }
+        const nextNotes =
+          input.notes !== undefined ? normalizeOptionalText(input.notes) : task.notes;
         const updated: Task = {
           id: task.id,
           subjectId: input.subjectId,
           title: input.title.trim(),
           ...(description !== undefined ? { description } : {}),
+          ...(nextNotes !== undefined ? { notes: nextNotes } : {}),
           deadline: input.deadline.trim(),
           status: input.status,
           ...(points !== undefined ? { points } : {}),
@@ -88,6 +94,24 @@ export const createTasksSlice: StateCreator<TasksSlice, [], [], TasksSlice> = (s
             }
           : task,
       ),
+    }));
+  },
+  setTaskNotes: (id, notes) => {
+    const now = new Date().toISOString();
+    const normalized = normalizeOptionalText(notes);
+    set((state) => ({
+      tasks: state.tasks.map((task) => {
+        if (task.id !== id) {
+          return task;
+        }
+        const rest: Task = { ...task, updatedAt: now };
+        if (normalized !== undefined) {
+          rest.notes = normalized;
+        } else {
+          delete rest.notes;
+        }
+        return rest;
+      }),
     }));
   },
   deleteTask: (id) => {

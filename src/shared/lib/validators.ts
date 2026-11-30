@@ -80,6 +80,7 @@ export interface TaskFormInput {
   subjectId: string;
   title: string;
   description: string;
+  notes?: string;
   deadline: string;
   status: string;
   points: string | number;
@@ -91,6 +92,7 @@ export type TaskField =
   | 'subjectId'
   | 'title'
   | 'description'
+  | 'notes'
   | 'deadline'
   | 'status'
   | 'points'
@@ -101,6 +103,7 @@ export type TaskValidationErrors = Partial<Record<TaskField, string>>;
 
 export const TASK_TITLE_MAX = 120;
 export const TASK_DESCRIPTION_MAX = 2000;
+export const TASK_NOTES_MAX = 10000;
 export const TASK_POINTS_MAX = 1000;
 
 /**
@@ -136,6 +139,10 @@ export function validateTask(input: TaskFormInput): TaskValidationErrors {
 
   if (input.description.trim().length > TASK_DESCRIPTION_MAX) {
     errors.description = `Опис не може перевищувати ${TASK_DESCRIPTION_MAX} символів`;
+  }
+
+  if ((input.notes ?? '').trim().length > TASK_NOTES_MAX) {
+    errors.notes = `Нотатка не може перевищувати ${TASK_NOTES_MAX} символів`;
   }
 
   const trimmedDeadline = input.deadline.trim();

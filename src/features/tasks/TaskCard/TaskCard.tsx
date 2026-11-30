@@ -1,6 +1,6 @@
 import { formatDeadline } from '../../../shared/lib/date';
 import { TASK_STATUS_LABELS, type TaskStatus } from '../../../shared/lib/taskStatus';
-import { Badge, Button, Icon, type BadgeTone } from '../../../shared/ui';
+import { Badge, Button, Icon, MarkdownPreview, type BadgeTone } from '../../../shared/ui';
 import type { Task } from '../../../store';
 import { TaskStatusSelect } from '../TaskStatusSelect/TaskStatusSelect';
 import styles from './TaskCard.module.css';
@@ -10,6 +10,7 @@ interface TaskCardProps {
   subjectColorHex: string;
   onStatusChange: (id: string, status: TaskStatus) => void;
   onEdit: (task: Task) => void;
+  onOpenNotes?: (task: Task) => void;
   onDelete: (task: Task) => void;
 }
 
@@ -35,6 +36,7 @@ export function TaskCard({
   subjectColorHex,
   onStatusChange,
   onEdit,
+  onOpenNotes,
   onDelete,
 }: TaskCardProps) {
   const pointsLabel = formatTaskPoints(task);
@@ -60,6 +62,16 @@ export function TaskCard({
 
       {task.description ? <p className={styles.description}>{task.description}</p> : null}
 
+      {task.notes ? (
+        <div
+          role="region"
+          className={styles.notesBox}
+          aria-label={`Збережені нотатки завдання ${task.title}`}
+        >
+          <MarkdownPreview content={task.notes} />
+        </div>
+      ) : null}
+
       <div className={styles.footer}>
         {task.repoUrl ? (
           <a
@@ -76,6 +88,16 @@ export function TaskCard({
         )}
 
         <div className={styles.actions}>
+          {onOpenNotes ? (
+            <Button
+              variant="secondary"
+              onClick={() => onOpenNotes(task)}
+              aria-label={`Нотатки завдання ${task.title}`}
+            >
+              <Icon name="note" size={16} />
+              <span>Нотатки</span>
+            </Button>
+          ) : null}
           <Button
             variant="secondary"
             onClick={() => onEdit(task)}
