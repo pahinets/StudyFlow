@@ -13,7 +13,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     const applyTheme = () => {
       const prefersDark = media?.matches ?? false;
-      document.documentElement.dataset.theme = resolveTheme(theme, prefersDark);
+      const resolved = resolveTheme(theme, prefersDark);
+      document.documentElement.dataset.theme = resolved;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', resolved === 'dark' ? '#0f172a' : '#1d4ed8');
+      }
     };
 
     applyTheme();

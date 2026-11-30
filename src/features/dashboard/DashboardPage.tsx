@@ -9,7 +9,7 @@ import {
   getDashboardUrgentTasks,
 } from '../../shared/lib/urgency';
 import { useNow } from '../../shared/lib/useNow';
-import { Badge, EmptyState, PageLayout } from '../../shared/ui';
+import { Badge, Button, EmptyState, PageLayout } from '../../shared/ui';
 import { useAppStore, type Subject } from '../../store';
 import { TaskFilterBar, useUrlTaskFilters } from '../tasks/TaskFilterBar/TaskFilterBar';
 import { DashboardTaskItem } from './DashboardTaskItem/DashboardTaskItem';
@@ -28,6 +28,7 @@ export function DashboardPage({ nowOverride }: DashboardPageProps) {
   const subjects = useAppStore((state) => state.subjects);
   const tasks = useAppStore((state) => state.tasks);
   const setTaskStatus = useAppStore((state) => state.setTaskStatus);
+  const loadSeedData = useAppStore((state) => state.loadSeedData);
 
   const filters = useUrlTaskFilters();
   const isFiltered = hasActiveTaskFilters(filters);
@@ -101,13 +102,20 @@ export function DashboardPage({ nowOverride }: DashboardPageProps) {
             </header>
 
             {subjects.length === 0 ? (
-              <EmptyState
-                icon="subjects"
-                title="Почніть із предметів"
-                description="Додайте предмети й лабораторні, щоб бачити найближчі дедлайни та прогрес."
-                actionLabel="Перейти до предметів"
-                onAction={() => navigate('/subjects')}
-              />
+              <div className={styles.emptyWrap}>
+                <EmptyState
+                  icon="subjects"
+                  title="Почніть із предметів"
+                  description="Додайте предмети й лабораторні або завантажте готовий приклад семестру."
+                  actionLabel="Перейти до предметів"
+                  onAction={() => navigate('/subjects')}
+                />
+                <div className={styles.seedHint}>
+                  <Button variant="secondary" onClick={() => loadSeedData()}>
+                    Завантажити приклад
+                  </Button>
+                </div>
+              </div>
             ) : urgentTasks.length === 0 ? (
               <EmptyState
                 icon="dashboard"

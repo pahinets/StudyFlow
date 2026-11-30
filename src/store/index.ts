@@ -1,11 +1,13 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { StudyFlowBackupData } from '../shared/lib/backup';
 import {
   isGradeThresholds,
   KPI_GRADE_THRESHOLDS,
   type GradeThresholds,
 } from '../shared/lib/grading';
 import { isThemeMode } from '../shared/lib/theme';
+import { createSeedData } from './seed';
 import { createSubjectsSlice, type SubjectsSlice } from './slices/subjectsSlice';
 import { createTasksSlice, type TasksSlice } from './slices/tasksSlice';
 import type { SettingsState } from './types';
@@ -15,6 +17,9 @@ export interface AppState extends SubjectsSlice, TasksSlice {
   setTheme: (theme: SettingsState['theme']) => void;
   setGradeThresholds: (thresholds: GradeThresholds) => void;
   resetGradeThresholds: () => void;
+  replaceAllData: (data: StudyFlowBackupData) => void;
+  loadSeedData: (now?: Date) => void;
+  clearAllData: () => void;
 }
 
 export const STORAGE_KEY = 'studyflow-storage';
@@ -46,6 +51,27 @@ export const useAppStore = create<AppState>()(
             ...state.settings,
             gradeThresholds: KPI_GRADE_THRESHOLDS,
           },
+        })),
+      replaceAllData: (data) =>
+        set(() => ({
+          subjects: data.subjects,
+          tasks: data.tasks,
+          settings: {
+            theme: data.settings.theme,
+            gradeThresholds: data.settings.gradeThresholds ?? KPI_GRADE_THRESHOLDS,
+          },
+        })),
+      loadSeedData: (now) => {
+        const seed = createSeedData(now);
+        set(() => ({
+          subjects: seed.subjects,
+          tasks: seed.tasks,
+        }));
+      },
+      clearAllData: () =>
+        set(() => ({
+          subjects: [],
+          tasks: [],
         })),
       ...createSubjectsSlice(set, get, api),
       ...createTasksSlice(set, get, api),
