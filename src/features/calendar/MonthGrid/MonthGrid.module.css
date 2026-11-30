@@ -54,10 +54,6 @@
   color: var(--color-text-muted);
 }
 
-.outsideMonth .dayNum {
-  opacity: 0.65;
-}
-
 .todayCell {
   box-shadow: inset 0 0 0 2px var(--color-primary);
 }

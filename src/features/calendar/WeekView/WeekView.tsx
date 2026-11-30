@@ -1,6 +1,8 @@
+import { useRef, type KeyboardEvent } from 'react';
 import {
   formatDayCellAriaLabel,
   formatWeekDayShort,
+  moveDateKeyByDays,
   type CalendarDayCell,
 } from '../../../shared/lib/calendarGrid';
 import { DEFAULT_SUBJECT_COLOR, getSubjectColorMeta } from '../../../shared/lib/palette';
@@ -24,9 +26,34 @@ export function WeekView({
   selectedDateKey,
   onSelectDate,
 }: WeekViewProps) {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const handleDayKeyDown = (event: KeyboardEvent<HTMLButtonElement>, dateKey: string) => {
+    let delta = 0;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      delta = -1;
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      delta = 1;
+    }
+
+    if (delta === 0) {
+      return;
+    }
+
+    event.preventDefault();
+    const targetKey = moveDateKeyByDays(dateKey, delta);
+    const targetBtn = gridRef.current?.querySelector<HTMLButtonElement>(
+      `button[data-date-key="${targetKey}"]`,
+    );
+    if (targetBtn) {
+      targetBtn.focus();
+      onSelectDate(targetKey);
+    }
+  };
+
   return (
     <section className={styles.wrapper} aria-label="Календар на тиждень">
-      <div className={styles.grid}>
+      <div ref={gridRef} className={styles.grid}>
         {cells.map((cell) => {
           const dayTasks = tasksByDate.get(cell.dateKey) ?? [];
           const isSelected = selectedDateKey === cell.dateKey;
@@ -51,25 +78,27 @@ export function WeekView({
             <button
               key={cell.dateKey}
               type="button"
+              data-date-key={cell.dateKey}
               aria-label={ariaParts.join(', ')}
               aria-pressed={isSelected}
               className={cardClasses}
               onClick={() => onSelectDate(cell.dateKey)}
+              onKeyDown={(event) => handleDayKeyDown(event, cell.dateKey)}
             >
-              <div className={styles.dayHeader}>
+              <span className={styles.dayHeader}>
                 <span className={styles.dayLabel}>{formatWeekDayShort(cell.date)}</span>
                 {cell.isToday ? <Badge tone="info">Сьогодні</Badge> : null}
-              </div>
+              </span>
 
               {dayTasks.length === 0 ? (
                 <span className={styles.emptyLabel}>Немає завдань</span>
               ) : (
-                <ul className={styles.taskList}>
+                <span className={styles.taskList}>
                   {dayTasks.map((task) => {
                     const subject = subjectMap.get(task.subjectId);
                     const hex = getSubjectColorMeta(subject?.color ?? DEFAULT_SUBJECT_COLOR).hex;
                     return (
-                      <li
+                      <span
                         key={task.id}
                         className={styles.taskItem}
                         style={{ borderLeftColor: hex }}
@@ -80,10 +109,10 @@ export function WeekView({
                           aria-hidden="true"
                         />
                         <span className={styles.taskTitle}>{task.title}</span>
-                      </li>
+                      </span>
                     );
                   })}
-                </ul>
+                </span>
               )}
             </button>
           );

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import type { StudyFlowBackupData } from '../shared/lib/backup';
 import {
   isGradeThresholds,
@@ -23,6 +23,50 @@ export interface AppState extends SubjectsSlice, TasksSlice {
 }
 
 export const STORAGE_KEY = 'studyflow-storage';
+
+/**
+ * Safely parse persisted localStorage JSON string, returning null when corrupted.
+ */
+export function parsePersistedState(raw: string): unknown {
+  try {
+    return JSON.parse(raw) as unknown;
+  } catch (error) {
+    console.error(
+      'Corrupted StudyFlow localStorage data detected; falling back to defaults.',
+      error,
+    );
+    return null;
+  }
+}
+
+const safeLocalStorage: StateStorage = {
+  getItem: (name) => {
+    try {
+      const raw = window.localStorage.getItem(name);
+      if (!raw) {
+        return null;
+      }
+      const parsed = parsePersistedState(raw);
+      return parsed === null ? null : raw;
+    } catch {
+      return null;
+    }
+  },
+  setItem: (name, value) => {
+    try {
+      window.localStorage.setItem(name, value);
+    } catch {
+      // Ignore quota / private mode storage errors
+    }
+  },
+  removeItem: (name) => {
+    try {
+      window.localStorage.removeItem(name);
+    } catch {
+      // Ignore storage access errors
+    }
+  },
+};
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -79,6 +123,7 @@ export const useAppStore = create<AppState>()(
     {
       name: STORAGE_KEY,
       version: 1,
+      storage: createJSONStorage(() => safeLocalStorage),
       partialize: (state) => ({
         settings: state.settings,
         subjects: state.subjects,

@@ -1,5 +1,6 @@
 import { HashRouter } from 'react-router-dom';
 import { AppShell } from './AppShell/AppShell';
+import { ErrorBoundary } from './ErrorBoundary/ErrorBoundary';
 import { AppRoutes } from './routes';
 import { ThemeProvider } from './ThemeProvider';
 
@@ -15,8 +16,10 @@ export function AppContent() {
 
 export function App() {
   return (
-    <HashRouter>
-      <AppContent />
-    </HashRouter>
+    <ErrorBoundary>
+      <HashRouter>
+        <AppContent />
+      </HashRouter>
+    </ErrorBoundary>
   );
 }

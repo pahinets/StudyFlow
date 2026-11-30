@@ -37,8 +37,11 @@ describe('App shell, routing and theme switching', () => {
       'page',
     );
 
+    expect(document.title).toBe('Дашборд — StudyFlow');
+
     await user.click(within(nav).getByRole('link', { name: 'Предмети' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Предмети' })).toBeInTheDocument();
+    expect(document.title).toBe('Предмети — StudyFlow');
     expect(within(nav).getByRole('link', { name: 'Предмети' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -78,6 +81,12 @@ describe('App shell, routing and theme switching', () => {
 
     await user.click(within(firstGroup!).getByRole('radio', { name: 'Світла' }));
     expect(document.documentElement.dataset.theme).toBe('light');
+
+    const lightRadio = within(firstGroup!).getByRole('radio', { name: 'Світла' });
+    lightRadio.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(within(firstGroup!).getByRole('radio', { name: 'Темна' })).toHaveFocus();
   });
 
   it('renders 404 page on unknown route', () => {

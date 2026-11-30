@@ -77,6 +77,7 @@ export function SubjectTasksSection({ subject }: SubjectTasksSectionProps) {
       {subjectTasks.length === 0 ? (
         <EmptyState
           icon="tasks"
+          headingLevel="h3"
           title="Завдань ще немає"
           description="Додайте лабораторні, практичні або контрольні роботи для цього предмета."
           actionLabel="Додати перше завдання"
@@ -85,6 +86,7 @@ export function SubjectTasksSection({ subject }: SubjectTasksSectionProps) {
       ) : visibleTasks.length === 0 ? (
         <EmptyState
           icon="search"
+          headingLevel="h3"
           title="Нічого не знайдено"
           description="За заданими фільтрами у цьому предметі завдань не знайдено."
         />

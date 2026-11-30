@@ -108,7 +108,7 @@ export function MonthGrid({
 
               {dayTasks.length > 0 ? (
                 <>
-                  <div className={styles.mobileDots} aria-hidden="true">
+                  <span className={styles.mobileDots} aria-hidden="true">
                     {dayTasks.slice(0, MAX_MOBILE_DOTS).map((task) => {
                       const subject = subjectMap.get(task.subjectId);
                       const hex = getSubjectColorMeta(subject?.color ?? DEFAULT_SUBJECT_COLOR).hex;
@@ -123,9 +123,9 @@ export function MonthGrid({
                     {dayTasks.length > MAX_MOBILE_DOTS ? (
                       <span className={styles.moreDots}>+{dayTasks.length - MAX_MOBILE_DOTS}</span>
                     ) : null}
-                  </div>
+                  </span>
 
-                  <div className={styles.desktopPills} aria-hidden="true">
+                  <span className={styles.desktopPills} aria-hidden="true">
                     {dayTasks.slice(0, MAX_DESKTOP_PILLS).map((task) => {
                       const subject = subjectMap.get(task.subjectId);
                       const hex = getSubjectColorMeta(subject?.color ?? DEFAULT_SUBJECT_COLOR).hex;
@@ -145,7 +145,7 @@ export function MonthGrid({
                         +{dayTasks.length - MAX_DESKTOP_PILLS} ще
                       </span>
                     ) : null}
-                  </div>
+                  </span>
                 </>
               ) : null}
             </button>

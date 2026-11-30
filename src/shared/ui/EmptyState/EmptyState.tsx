@@ -6,6 +6,7 @@ interface EmptyStateProps {
   icon?: IconName;
   title: string;
   description: string;
+  headingLevel?: 'h2' | 'h3';
   actionLabel?: string;
   onAction?: () => void;
 }
@@ -14,15 +15,18 @@ export function EmptyState({
   icon = 'subjects',
   title,
   description,
+  headingLevel = 'h2',
   actionLabel,
   onAction,
 }: EmptyStateProps) {
+  const Heading = headingLevel;
+
   return (
-    <section className={styles.container}>
+    <div className={styles.container}>
       <div className={styles.iconWrap} aria-hidden="true">
         <Icon name={icon} size={28} />
       </div>
-      <h2 className={styles.title}>{title}</h2>
+      <Heading className={styles.title}>{title}</Heading>
       <p className={styles.description}>{description}</p>
       {actionLabel && onAction ? (
         <Button onClick={onAction}>
@@ -30,6 +34,6 @@ export function EmptyState({
           <span>{actionLabel}</span>
         </Button>
       ) : null}
-    </section>
+    </div>
   );
 }

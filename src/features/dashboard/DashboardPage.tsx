@@ -73,6 +73,7 @@ export function DashboardPage({ nowOverride }: DashboardPageProps) {
           {filteredTasks.length === 0 ? (
             <EmptyState
               icon="search"
+              headingLevel="h3"
               title="Нічого не знайдено"
               description="За обраними фільтрами завдань не знайдено. Спробуйте змінити або скинути фільтри."
             />
@@ -105,6 +106,7 @@ export function DashboardPage({ nowOverride }: DashboardPageProps) {
               <div className={styles.emptyWrap}>
                 <EmptyState
                   icon="subjects"
+                  headingLevel="h3"
                   title="Почніть із предметів"
                   description="Додайте предмети й лабораторні або завантажте готовий приклад семестру."
                   actionLabel="Перейти до предметів"
@@ -119,6 +121,7 @@ export function DashboardPage({ nowOverride }: DashboardPageProps) {
             ) : urgentTasks.length === 0 ? (
               <EmptyState
                 icon="dashboard"
+                headingLevel="h3"
                 title="Нічого не горить"
                 description="Активних незахищених дедлайнів зараз немає — усі завдання здані або захищені."
               />

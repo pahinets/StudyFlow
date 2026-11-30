@@ -66,6 +66,7 @@
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
 }
 
 .nameLink {
@@ -82,6 +83,7 @@
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .actions {

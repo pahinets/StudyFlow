@@ -36,6 +36,12 @@
   transform: scale(1.04);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .swatch:hover {
+    transform: none;
+  }
+}
+
 .swatchSelected {
   border-color: var(--color-text);
   box-shadow: 0 0 0 2px var(--color-surface);

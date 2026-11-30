@@ -35,7 +35,7 @@ describe('SubjectDetailsPage tasks CRUD & cascade delete', () => {
     renderSubjectDetails(subject.id);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Бази даних' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Завдань ще немає' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Завдань ще немає' })).toBeInTheDocument();
 
     // Open creation modal
     await user.click(screen.getByRole('button', { name: 'Додати перше завдання' }));
@@ -102,7 +102,7 @@ describe('SubjectDetailsPage tasks CRUD & cascade delete', () => {
     expect(
       screen.queryByRole('heading', { level: 3, name: 'Лабораторна №1 (захищена)' }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Завдань ще немає' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Завдань ще немає' })).toBeInTheDocument();
   });
 
   it('cascade deletes subject tasks when deleting subject from details page', async () => {

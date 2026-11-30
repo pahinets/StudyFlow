@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import styles from './PageLayout.module.css';
 
 interface PageLayoutProps {
@@ -16,6 +16,10 @@ export function PageLayout({
   layout = 'grid',
   children,
 }: PageLayoutProps) {
+  useEffect(() => {
+    document.title = `${title} — StudyFlow`;
+  }, [title]);
+
   return (
     <div className={styles.page}>
       <header className={styles.header}>
