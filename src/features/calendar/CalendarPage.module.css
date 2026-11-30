@@ -1,0 +1,25 @@
+/* Mobile & Tablet (< 1280px): calendar on top, day tasks panel below */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.gridColumn,
+.panelColumn {
+  min-width: 0;
+}
+
+/* Desktop (>= 1280px): calendar left, sticky day panel right */
+@media (min-width: 1280px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: var(--space-5);
+  }
+
+  .panelColumn {
+    position: sticky;
+    top: var(--space-6);
+  }
+}
