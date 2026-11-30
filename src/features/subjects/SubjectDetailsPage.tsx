@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getSubjectColorMeta } from '../../shared/lib/palette';
 import { Button, Card, ConfirmDialog, EmptyState, Icon, PageLayout } from '../../shared/ui';
-import { selectSubjectById, useAppStore } from '../../store';
+import { countSubjectTasks, selectSubjectById, useAppStore } from '../../store';
+import { SubjectTasksSection } from '../tasks/SubjectTasksSection/SubjectTasksSection';
+import { buildDeleteSubjectMessage } from './deleteSubjectMessage';
 import { SubjectFormModal } from './SubjectFormModal/SubjectFormModal';
 import styles from './SubjectDetailsPage.module.css';
 
@@ -11,6 +13,7 @@ export function SubjectDetailsPage() {
   const navigate = useNavigate();
 
   const subject = useAppStore(selectSubjectById(id));
+  const tasks = useAppStore((state) => state.tasks);
   const deleteSubject = useAppStore((state) => state.deleteSubject);
 
   const [editOpen, setEditOpen] = useState(false);
@@ -31,6 +34,7 @@ export function SubjectDetailsPage() {
   }
 
   const colorMeta = getSubjectColorMeta(subject.color);
+  const subjectTasksCount = countSubjectTasks(tasks, subject.id);
 
   const handleDelete = () => {
     deleteSubject(subject.id);
@@ -54,6 +58,7 @@ export function SubjectDetailsPage() {
             ? `Викладач: ${subject.teacher} · Максимум балів: ${subject.maxPoints}`
             : `Максимум балів: ${subject.maxPoints}`
         }
+        layout="stack"
         actions={
           <>
             <Button variant="secondary" onClick={() => setEditOpen(true)}>
@@ -91,11 +96,7 @@ export function SubjectDetailsPage() {
           </dl>
         </Card>
 
-        <Card title="Завдання та лабораторні">
-          <p className={styles.placeholder}>
-            Список завдань цього предмета зʼявиться після реалізації віхи M2.
-          </p>
-        </Card>
+        <SubjectTasksSection subject={subject} />
       </PageLayout>
 
       <SubjectFormModal
@@ -107,7 +108,7 @@ export function SubjectDetailsPage() {
       <ConfirmDialog
         open={confirmOpen}
         title="Видалити предмет?"
-        message={`Ви впевнені, що хочете видалити предмет «${subject.name}»? Цю дію неможливо скасувати.`}
+        message={buildDeleteSubjectMessage(subject.name, subjectTasksCount)}
         confirmLabel="Видалити"
         onConfirm={handleDelete}
         onCancel={() => setConfirmOpen(false)}

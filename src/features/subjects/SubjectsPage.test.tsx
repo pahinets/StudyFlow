@@ -19,6 +19,7 @@ describe('SubjectsPage CRUD', () => {
     useAppStore.setState({
       settings: { theme: 'system' },
       subjects: [],
+      tasks: [],
     });
   });
 

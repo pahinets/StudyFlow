@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Button, ConfirmDialog, EmptyState, Icon, PageLayout } from '../../shared/ui';
-import { useAppStore, type Subject } from '../../store';
+import { countOpenSubjectTasks, countSubjectTasks, useAppStore, type Subject } from '../../store';
+import { buildDeleteSubjectMessage } from './deleteSubjectMessage';
 import { SubjectCard } from './SubjectCard/SubjectCard';
 import { SubjectFormModal } from './SubjectFormModal/SubjectFormModal';
 import styles from './SubjectsPage.module.css';
 
 export function SubjectsPage() {
   const subjects = useAppStore((state) => state.subjects);
+  const tasks = useAppStore((state) => state.tasks);
   const deleteSubject = useAppStore((state) => state.deleteSubject);
 
   const [formOpen, setFormOpen] = useState(false);
@@ -63,6 +65,7 @@ export function SubjectsPage() {
               <SubjectCard
                 key={subject.id}
                 subject={subject}
+                openTasksCount={countOpenSubjectTasks(tasks, subject.id)}
                 onEdit={openEdit}
                 onDelete={setDeletingSubject}
               />
@@ -78,7 +81,10 @@ export function SubjectsPage() {
         title="Видалити предмет?"
         message={
           deletingSubject
-            ? `Ви впевнені, що хочете видалити предмет «${deletingSubject.name}»? Цю дію неможливо скасувати.`
+            ? buildDeleteSubjectMessage(
+                deletingSubject.name,
+                countSubjectTasks(tasks, deletingSubject.id),
+              )
             : ''
         }
         confirmLabel="Видалити"

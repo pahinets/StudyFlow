@@ -1,5 +1,5 @@
 import type { StateCreator } from 'zustand';
-import type { Subject, SubjectInput } from '../types';
+import type { Subject, SubjectInput, Task } from '../types';
 
 export interface SubjectsSlice {
   subjects: Subject[];
@@ -8,12 +8,21 @@ export interface SubjectsSlice {
   deleteSubject: (id: string) => void;
 }
 
+interface SubjectsStoreDeps {
+  tasks: Task[];
+}
+
 function normalizeTeacher(teacher?: string): string | undefined {
   const trimmed = teacher?.trim();
   return trimmed && trimmed.length > 0 ? trimmed : undefined;
 }
 
-export const createSubjectsSlice: StateCreator<SubjectsSlice, [], [], SubjectsSlice> = (set) => ({
+export const createSubjectsSlice: StateCreator<
+  SubjectsSlice & SubjectsStoreDeps,
+  [],
+  [],
+  SubjectsSlice
+> = (set) => ({
   subjects: [],
   addSubject: (input) => {
     const now = new Date().toISOString();
@@ -59,6 +68,7 @@ export const createSubjectsSlice: StateCreator<SubjectsSlice, [], [], SubjectsSl
   deleteSubject: (id) => {
     set((state) => ({
       subjects: state.subjects.filter((subject) => subject.id !== id),
+      tasks: state.tasks.filter((task) => task.subjectId !== id),
     }));
   },
 });

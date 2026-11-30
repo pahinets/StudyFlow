@@ -7,6 +7,7 @@ describe('subjects store slice & persistence', () => {
     useAppStore.setState({
       settings: { theme: 'system' },
       subjects: [],
+      tasks: [],
     });
   });
 

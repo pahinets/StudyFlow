@@ -1,3 +1,4 @@
+export { Badge, type BadgeTone } from './Badge/Badge';
 export { Button, type ButtonVariant } from './Button/Button';
 export { Card } from './Card/Card';
 export { ColorPicker } from './ColorPicker/ColorPicker';
@@ -6,4 +7,6 @@ export { Dialog } from './Dialog/Dialog';
 export { EmptyState } from './EmptyState/EmptyState';
 export { Icon, type IconName } from './Icon/Icon';
 export { PageLayout } from './PageLayout/PageLayout';
+export { Select, type SelectOption } from './Select/Select';
+export { TextArea } from './TextArea/TextArea';
 export { TextField } from './TextField/TextField';

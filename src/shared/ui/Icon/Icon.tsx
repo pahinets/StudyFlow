@@ -12,7 +12,9 @@ export type IconName =
   | 'trash'
   | 'close'
   | 'check'
-  | 'arrowLeft';
+  | 'arrowLeft'
+  | 'externalLink'
+  | 'tasks';
 
 interface IconProps {
   name: IconName;
@@ -43,6 +45,9 @@ const ICON_PATHS: Record<IconName, string> = {
     'M19.53 6.47a.75.75 0 0 1 0 1.06l-9.5 9.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06L9.5 15.44l8.97-8.97a.75.75 0 0 1 1.06 0Z',
   arrowLeft:
     'M10.78 5.22a.75.75 0 0 1 0 1.06L6.81 10.25H19a.75.75 0 0 1 0 1.5H6.81l3.97 3.97a.75.75 0 1 1-1.06 1.06l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 0 1 1.06 0Z',
+  externalLink: 'M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z',
+  tasks:
+    'M9 5h11v2H9V5Zm0 6h11v2H9v-2Zm0 6h11v2H9v-2ZM4.5 4.5 6 6l2.5-2.5 1.06 1.06L6 8.12 3.44 5.56 4.5 4.5Zm0 6L6 12l2.5-2.5 1.06 1.06L6 14.12l-2.56-2.56L4.5 10.5Zm0 6L6 18l2.5-2.5 1.06 1.06L6 20.12l-2.56-2.56 1.06-1.06Z',
 };
 
 export function Icon({ name, size = 20, className }: IconProps) {
