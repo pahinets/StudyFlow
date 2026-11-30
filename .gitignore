@@ -5,3 +5,10 @@ coverage
 *.local
 .DS_Store
 .env*
+AGENTS.md
+CLAUDE.md
+SPEC.md
+docs/
+.gemini/
+.claude/
+.cursor/

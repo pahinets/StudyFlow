@@ -43,11 +43,11 @@
 
 ### Десктоп (1280×800, темна тема)
 
-![Десктопний вигляд StudyFlow](./docs/screenshots/desktop-1280.png)
+![Десктопний вигляд StudyFlow](./.github/assets/desktop-1280.png)
 
 ### Мобільний пристрій (375×812, світла тема)
 
-![Мобільний вигляд StudyFlow](./docs/screenshots/mobile-375.png)
+![Мобільний вигляд StudyFlow](./.github/assets/mobile-375.png)
 
 ---
 
@@ -94,13 +94,11 @@ npm run preview
 
 ```text
 StudyFlow/
-├── .github/workflows/
-│   ├── ci.yml                 # Перевірка lint + typecheck + test + build
-│   └── deploy.yml             # Деплой зібраного ./dist на GitHub Pages
-├── docs/
-│   ├── screenshots/           # Скріншоти для документації (desktop-1280, mobile-375)
-│   ├── presentation.md        # Матеріали для презентації (8 слайдів)
-│   └── report.md              # Підсумковий звіт про роботу
+├── .github/
+│   ├── assets/                # Скріншоти інтерфейсу для README
+│   └── workflows/
+│       ├── ci.yml             # Перевірка lint + typecheck + test + build
+│       └── deploy.yml         # Деплой зібраного ./dist на GitHub Pages
 ├── public/
 │   ├── icons/                 # Іконки PWA (192x192, 512x512, maskable, apple-touch-icon)
 │   ├── favicon.svg
