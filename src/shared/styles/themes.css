@@ -19,6 +19,8 @@
   --color-focus-ring: #2563eb;
 
   --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-on-danger: #ffffff;
   --color-danger-soft: #fee2e2;
   --color-warning: #b45309;
   --color-warning-soft: #fef3c7;
@@ -49,6 +51,8 @@
   --color-focus-ring: #93c5fd;
 
   --color-danger: #f87171;
+  --color-danger-hover: #fca5a5;
+  --color-on-danger: #0f172a;
   --color-danger-soft: #450a0a;
   --color-warning: #fbbf24;
   --color-warning-soft: #451a03;

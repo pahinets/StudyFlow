@@ -5,10 +5,17 @@ interface PageLayoutProps {
   title: string;
   description?: string;
   actions?: ReactNode;
+  layout?: 'grid' | 'stack';
   children: ReactNode;
 }
 
-export function PageLayout({ title, description, actions, children }: PageLayoutProps) {
+export function PageLayout({
+  title,
+  description,
+  actions,
+  layout = 'grid',
+  children,
+}: PageLayoutProps) {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -18,7 +25,7 @@ export function PageLayout({ title, description, actions, children }: PageLayout
         </div>
         {actions ? <div className={styles.actions}>{actions}</div> : null}
       </header>
-      <div className={styles.grid}>{children}</div>
+      <div className={layout === 'stack' ? styles.stack : styles.grid}>{children}</div>
     </div>
   );
 }

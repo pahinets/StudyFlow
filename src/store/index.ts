@@ -1,21 +1,19 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { ThemeMode } from '../shared/lib/theme';
+import { isThemeMode } from '../shared/lib/theme';
+import { createSubjectsSlice, type SubjectsSlice } from './slices/subjectsSlice';
+import type { SettingsState } from './types';
 
-export interface SettingsState {
-  theme: ThemeMode;
-}
-
-export interface AppState {
+export interface AppState extends SubjectsSlice {
   settings: SettingsState;
-  setTheme: (theme: ThemeMode) => void;
+  setTheme: (theme: SettingsState['theme']) => void;
 }
 
 export const STORAGE_KEY = 'studyflow-storage';
 
 export const useAppStore = create<AppState>()(
   persist(
-    (set) => ({
+    (set, get, api) => ({
       settings: {
         theme: 'system',
       },
@@ -26,13 +24,29 @@ export const useAppStore = create<AppState>()(
             theme,
           },
         })),
+      ...createSubjectsSlice(set, get, api),
     }),
     {
       name: STORAGE_KEY,
       version: 1,
       partialize: (state) => ({
         settings: state.settings,
+        subjects: state.subjects,
       }),
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<Pick<AppState, 'settings' | 'subjects'>> | null;
+        const theme = persisted?.settings?.theme;
+        return {
+          ...currentState,
+          settings: {
+            theme: isThemeMode(theme) ? theme : currentState.settings.theme,
+          },
+          subjects: Array.isArray(persisted?.subjects) ? persisted.subjects : [],
+        };
+      },
     },
   ),
 );
+
+export type { SettingsState, Subject, SubjectInput } from './types';
+export { selectSubjectById, selectSubjects } from './selectors';

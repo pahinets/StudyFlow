@@ -49,3 +49,12 @@
 .ghost:hover:not(:disabled) {
   background-color: var(--color-surface-subtle);
 }
+
+.danger {
+  background-color: var(--color-danger);
+  color: var(--color-on-danger);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--color-danger-hover);
+}
