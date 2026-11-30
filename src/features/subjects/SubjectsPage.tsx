@@ -1,6 +1,13 @@
 import { useState } from 'react';
+import { calculateEarnedPoints } from '../../shared/lib/grading';
 import { Button, ConfirmDialog, EmptyState, Icon, PageLayout } from '../../shared/ui';
-import { countOpenSubjectTasks, countSubjectTasks, useAppStore, type Subject } from '../../store';
+import {
+  countOpenSubjectTasks,
+  countSubjectTasks,
+  getSubjectTasks,
+  useAppStore,
+  type Subject,
+} from '../../store';
 import { buildDeleteSubjectMessage } from './deleteSubjectMessage';
 import { SubjectCard } from './SubjectCard/SubjectCard';
 import { SubjectFormModal } from './SubjectFormModal/SubjectFormModal';
@@ -66,6 +73,7 @@ export function SubjectsPage() {
                 key={subject.id}
                 subject={subject}
                 openTasksCount={countOpenSubjectTasks(tasks, subject.id)}
+                earnedPoints={calculateEarnedPoints(getSubjectTasks(tasks, subject.id))}
                 onEdit={openEdit}
                 onDelete={setDeletingSubject}
               />

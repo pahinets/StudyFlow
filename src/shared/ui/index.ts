@@ -7,6 +7,7 @@ export { Dialog } from './Dialog/Dialog';
 export { EmptyState } from './EmptyState/EmptyState';
 export { Icon, type IconName } from './Icon/Icon';
 export { PageLayout } from './PageLayout/PageLayout';
+export { ProgressBar } from './ProgressBar/ProgressBar';
 export { Select, type SelectOption } from './Select/Select';
 export { TextArea } from './TextArea/TextArea';
 export { TextField } from './TextField/TextField';

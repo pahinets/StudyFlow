@@ -1,8 +1,9 @@
+import type { GradeLetter, GradeThresholds, SubjectTarget } from '../shared/lib/grading';
 import type { SubjectColor } from '../shared/lib/palette';
 import type { TaskStatus } from '../shared/lib/taskStatus';
 import type { ThemeMode } from '../shared/lib/theme';
 
-export type { TaskStatus };
+export type { GradeLetter, GradeThresholds, SubjectTarget, TaskStatus };
 
 export interface Subject {
   id: string;
@@ -10,6 +11,7 @@ export interface Subject {
   color: SubjectColor;
   teacher?: string;
   maxPoints: number;
+  target?: SubjectTarget;
   createdAt: string;
   updatedAt: string;
 }
@@ -19,6 +21,7 @@ export interface SubjectInput {
   color: SubjectColor;
   teacher?: string;
   maxPoints: number;
+  target?: SubjectTarget;
 }
 
 export interface Task {
@@ -48,4 +51,5 @@ export interface TaskInput {
 
 export interface SettingsState {
   theme: ThemeMode;
+  gradeThresholds?: GradeThresholds;
 }

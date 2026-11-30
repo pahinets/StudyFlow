@@ -1,10 +1,11 @@
 import type { StateCreator } from 'zustand';
-import type { Subject, SubjectInput, Task } from '../types';
+import type { Subject, SubjectInput, SubjectTarget, Task } from '../types';
 
 export interface SubjectsSlice {
   subjects: Subject[];
   addSubject: (input: SubjectInput) => Subject;
   updateSubject: (id: string, input: SubjectInput) => void;
+  setSubjectTarget: (id: string, target: SubjectTarget) => void;
   deleteSubject: (id: string) => void;
 }
 
@@ -33,6 +34,7 @@ export const createSubjectsSlice: StateCreator<
       color: input.color,
       ...(teacher !== undefined ? { teacher } : {}),
       maxPoints: input.maxPoints,
+      ...(input.target !== undefined ? { target: input.target } : {}),
       createdAt: now,
       updatedAt: now,
     };
@@ -52,17 +54,33 @@ export const createSubjectsSlice: StateCreator<
         if (subject.id !== id) {
           return subject;
         }
+        const nextTarget = input.target ?? subject.target;
         const updated: Subject = {
           id: subject.id,
           name: input.name.trim(),
           color: input.color,
           ...(teacher !== undefined ? { teacher } : {}),
           maxPoints: input.maxPoints,
+          ...(nextTarget !== undefined ? { target: nextTarget } : {}),
           createdAt: subject.createdAt,
           updatedAt: now,
         };
         return updated;
       }),
+    }));
+  },
+  setSubjectTarget: (id, target) => {
+    const now = new Date().toISOString();
+    set((state) => ({
+      subjects: state.subjects.map((subject) =>
+        subject.id === id
+          ? {
+              ...subject,
+              target,
+              updatedAt: now,
+            }
+          : subject,
+      ),
     }));
   },
   deleteSubject: (id) => {

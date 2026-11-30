@@ -1,8 +1,15 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getSubjectColorMeta } from '../../shared/lib/palette';
 import { Button, Card, ConfirmDialog, EmptyState, Icon, PageLayout } from '../../shared/ui';
-import { countSubjectTasks, selectSubjectById, useAppStore } from '../../store';
+import {
+  countSubjectTasks,
+  getSubjectTasks,
+  selectGradeThresholds,
+  selectSubjectById,
+  useAppStore,
+} from '../../store';
+import { SubjectGradeCard } from '../grades/SubjectGradeCard/SubjectGradeCard';
 import { SubjectTasksSection } from '../tasks/SubjectTasksSection/SubjectTasksSection';
 import { buildDeleteSubjectMessage } from './deleteSubjectMessage';
 import { SubjectFormModal } from './SubjectFormModal/SubjectFormModal';
@@ -14,7 +21,14 @@ export function SubjectDetailsPage() {
 
   const subject = useAppStore(selectSubjectById(id));
   const tasks = useAppStore((state) => state.tasks);
+  const thresholds = useAppStore(selectGradeThresholds);
+  const setSubjectTarget = useAppStore((state) => state.setSubjectTarget);
   const deleteSubject = useAppStore((state) => state.deleteSubject);
+
+  const subjectTasks = useMemo(
+    () => (subject ? getSubjectTasks(tasks, subject.id) : []),
+    [tasks, subject],
+  );
 
   const [editOpen, setEditOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -95,6 +109,14 @@ export function SubjectDetailsPage() {
             </div>
           </dl>
         </Card>
+
+        <SubjectGradeCard
+          subject={subject}
+          tasks={subjectTasks}
+          thresholds={thresholds}
+          onChangeTarget={setSubjectTarget}
+          showSubjectLink={false}
+        />
 
         <SubjectTasksSection subject={subject} />
       </PageLayout>

@@ -7,11 +7,18 @@ import styles from './SubjectCard.module.css';
 interface SubjectCardProps {
   subject: Subject;
   openTasksCount: number;
+  earnedPoints: number;
   onEdit: (subject: Subject) => void;
   onDelete: (subject: Subject) => void;
 }
 
-export function SubjectCard({ subject, openTasksCount, onEdit, onDelete }: SubjectCardProps) {
+export function SubjectCard({
+  subject,
+  openTasksCount,
+  earnedPoints,
+  onEdit,
+  onDelete,
+}: SubjectCardProps) {
   const colorMeta = getSubjectColorMeta(subject.color);
 
   return (
@@ -44,7 +51,9 @@ export function SubjectCard({ subject, openTasksCount, onEdit, onDelete }: Subje
           {subject.teacher ? `Викладач: ${subject.teacher}` : 'Викладача не вказано'}
         </p>
 
-        <p className={styles.tasksMeta}>Відкритих завдань: {openTasksCount}</p>
+        <p className={styles.tasksMeta}>
+          Набрано: {earnedPoints} / {subject.maxPoints} б. · Відкритих завдань: {openTasksCount}
+        </p>
 
         <div className={styles.actions}>
           <Button

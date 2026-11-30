@@ -1,4 +1,5 @@
 import { compareDeadlines } from '../shared/lib/date';
+import { KPI_GRADE_THRESHOLDS, type GradeThresholds } from '../shared/lib/grading';
 import type { AppState } from './index';
 import type { Task } from './types';
 
@@ -8,6 +9,9 @@ export const selectSubjectById = (id: string) => (state: AppState) =>
   state.subjects.find((subject) => subject.id === id);
 
 export const selectTasks = (state: AppState) => state.tasks;
+
+export const selectGradeThresholds = (state: AppState): GradeThresholds =>
+  state.settings.gradeThresholds ?? KPI_GRADE_THRESHOLDS;
 
 /**
  * Return tasks for a subject sorted chronologically by deadline.
