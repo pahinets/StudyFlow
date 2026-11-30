@@ -14,7 +14,9 @@ export type IconName =
   | 'check'
   | 'arrowLeft'
   | 'externalLink'
-  | 'tasks';
+  | 'tasks'
+  | 'alert'
+  | 'clock';
 
 interface IconProps {
   name: IconName;
@@ -48,6 +50,10 @@ const ICON_PATHS: Record<IconName, string> = {
   externalLink: 'M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z',
   tasks:
     'M9 5h11v2H9V5Zm0 6h11v2H9v-2Zm0 6h11v2H9v-2ZM4.5 4.5 6 6l2.5-2.5 1.06 1.06L6 8.12 3.44 5.56 4.5 4.5Zm0 6L6 12l2.5-2.5 1.06 1.06L6 14.12l-2.56-2.56L4.5 10.5Zm0 6L6 18l2.5-2.5 1.06 1.06L6 20.12l-2.56-2.56 1.06-1.06Z',
+  alert:
+    'M12 2.75a1.5 1.5 0 0 1 1.3.75l8.1 14.03A1.5 1.5 0 0 1 20.1 19.75H3.9a1.5 1.5 0 0 1-1.3-2.22L10.7 3.5a1.5 1.5 0 0 1 1.3-.75ZM12 8a.85.85 0 0 0-.85.85v4.3a.85.85 0 0 0 1.7 0v-4.3A.85.85 0 0 0 12 8Zm0 9a1.05 1.05 0 1 0 0-2.1 1.05 1.05 0 0 0 0 2.1Z',
+  clock:
+    'M12 2.25a9.75 9.75 0 1 0 0 19.5 9.75 9.75 0 0 0 0-19.5Zm0 1.5a8.25 8.25 0 1 1 0 16.5 8.25 8.25 0 0 1 0-16.5Zm.75 3.75a.75.75 0 0 0-1.5 0v4.81l3.22 1.93a.75.75 0 1 0 .76-1.3l-2.48-1.48V7.5Z',
 };
 
 export function Icon({ name, size = 20, className }: IconProps) {

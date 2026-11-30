@@ -24,6 +24,8 @@
   --color-danger-soft: #fee2e2;
   --color-warning: #b45309;
   --color-warning-soft: #fef3c7;
+  --color-today: #c2410c;
+  --color-today-soft: #ffedd5;
   --color-success: #15803d;
   --color-success-soft: #dcfce7;
 
@@ -56,6 +58,8 @@
   --color-danger-soft: #450a0a;
   --color-warning: #fbbf24;
   --color-warning-soft: #451a03;
+  --color-today: #fdba74;
+  --color-today-soft: #431407;
   --color-success: #4ade80;
   --color-success-soft: #052e16;
 

@@ -1,17 +1,112 @@
-import { Card, PageLayout } from '../../shared/ui';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { formatTasksCount } from '../../shared/lib/plural';
+import {
+  getAwaitingDefenseTasks,
+  getDashboardStats,
+  getDashboardUrgentTasks,
+} from '../../shared/lib/urgency';
+import { useNow } from '../../shared/lib/useNow';
+import { Badge, EmptyState, PageLayout } from '../../shared/ui';
+import { useAppStore, type Subject } from '../../store';
+import { DashboardTaskItem } from './DashboardTaskItem/DashboardTaskItem';
+import { StatsSummary } from './StatsSummary/StatsSummary';
+import styles from './DashboardPage.module.css';
 
-export function DashboardPage() {
+interface DashboardPageProps {
+  nowOverride?: Date;
+}
+
+export function DashboardPage({ nowOverride }: DashboardPageProps) {
+  const navigate = useNavigate();
+  const liveNow = useNow();
+  const now = nowOverride ?? liveNow;
+
+  const subjects = useAppStore((state) => state.subjects);
+  const tasks = useAppStore((state) => state.tasks);
+  const setTaskStatus = useAppStore((state) => state.setTaskStatus);
+
+  const subjectMap = useMemo(() => {
+    const map = new Map<string, Subject>();
+    for (const subject of subjects) {
+      map.set(subject.id, subject);
+    }
+    return map;
+  }, [subjects]);
+
+  const stats = useMemo(() => getDashboardStats(tasks, now), [tasks, now]);
+  const urgentTasks = useMemo(() => getDashboardUrgentTasks(tasks, now), [tasks, now]);
+  const awaitingTasks = useMemo(() => getAwaitingDefenseTasks(tasks), [tasks]);
+
   return (
     <PageLayout
       title="Дашборд"
-      description="Найближчі дедлайни, термінові завдання та коротке зведення."
+      description="Найближчі дедлайни за терміновістю та зведення активних завдань."
+      layout="stack"
     >
-      <Card title="Що горить">
-        <p>Тут відображатимуться прострочені та найближчі завдання за рівнем терміновості.</p>
-      </Card>
-      <Card title="Очікують захисту">
-        <p>Здані лабораторні, які очікують на захист, зʼявляться в цьому блоці.</p>
-      </Card>
+      <StatsSummary stats={stats} />
+
+      <section className={styles.section} aria-labelledby="burning-heading">
+        <header className={styles.sectionHeader}>
+          <h2 id="burning-heading" className={styles.heading}>
+            Що горить
+          </h2>
+          <Badge tone="neutral">{formatTasksCount(urgentTasks.length)}</Badge>
+        </header>
+
+        {subjects.length === 0 ? (
+          <EmptyState
+            icon="subjects"
+            title="Почніть із предметів"
+            description="Додайте предмети й лабораторні, щоб бачити найближчі дедлайни та прогрес."
+            actionLabel="Перейти до предметів"
+            onAction={() => navigate('/subjects')}
+          />
+        ) : urgentTasks.length === 0 ? (
+          <EmptyState
+            icon="dashboard"
+            title="Нічого не горить"
+            description="Активних незахищених дедлайнів зараз немає — усі завдання здані або захищені."
+          />
+        ) : (
+          <div className={styles.list}>
+            {urgentTasks.map((task) => (
+              <DashboardTaskItem
+                key={task.id}
+                task={task}
+                subject={subjectMap.get(task.subjectId)}
+                now={now}
+                showUrgency
+                onStatusChange={setTaskStatus}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {awaitingTasks.length > 0 ? (
+        <section className={styles.section} aria-labelledby="awaiting-heading">
+          <header className={styles.sectionHeader}>
+            <h2 id="awaiting-heading" className={styles.heading}>
+              Очікують захисту
+            </h2>
+            <Badge tone="warning">{formatTasksCount(awaitingTasks.length)}</Badge>
+          </header>
+
+          <div className={styles.list}>
+            {awaitingTasks.map((task) => (
+              <DashboardTaskItem
+                key={task.id}
+                task={task}
+                subject={subjectMap.get(task.subjectId)}
+                now={now}
+                showUrgency={false}
+                onStatusChange={setTaskStatus}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </PageLayout>
   );
 }

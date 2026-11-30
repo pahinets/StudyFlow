@@ -10,3 +10,4 @@ export { PageLayout } from './PageLayout/PageLayout';
 export { Select, type SelectOption } from './Select/Select';
 export { TextArea } from './TextArea/TextArea';
 export { TextField } from './TextField/TextField';
+export { UrgencyBadge } from './UrgencyBadge/UrgencyBadge';

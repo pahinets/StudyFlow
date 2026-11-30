@@ -1,0 +1,70 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+
+.overdue {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+}
+
+.overdue .label,
+.overdue .value {
+  color: var(--color-danger);
+}
+
+.today {
+  border-color: var(--color-today);
+  background-color: var(--color-today-soft);
+}
+
+.today .label,
+.today .value {
+  color: var(--color-today);
+}
+
+.soon {
+  border-color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+}
+
+.soon .label,
+.soon .value {
+  color: var(--color-warning);
+}
+
+.week .value {
+  color: var(--color-primary);
+}
