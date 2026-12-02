@@ -9,7 +9,7 @@ interface UrgencyBadgeProps {
 const URGENCY_ICONS: Record<UrgencyLevel, IconName> = {
   overdue: 'alert',
   today: 'clock',
-  soon: 'clock',
+  soon: 'hourglass',
   later: 'calendar',
 };
 

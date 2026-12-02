@@ -9,7 +9,7 @@ import {
   getDashboardUrgentTasks,
 } from '../../shared/lib/urgency';
 import { useNow } from '../../shared/lib/useNow';
-import { Badge, Button, EmptyState, PageLayout } from '../../shared/ui';
+import { Badge, Button, EmptyState, Icon, PageLayout } from '../../shared/ui';
 import { useAppStore, type Subject } from '../../store';
 import { TaskFilterBar, useUrlTaskFilters } from '../tasks/TaskFilterBar/TaskFilterBar';
 import { DashboardTaskItem } from './DashboardTaskItem/DashboardTaskItem';
@@ -114,13 +114,14 @@ export function DashboardPage({ nowOverride }: DashboardPageProps) {
                 />
                 <div className={styles.seedHint}>
                   <Button variant="secondary" onClick={() => loadSeedData()}>
-                    Завантажити приклад
+                    <Icon name="sparkles" size={16} />
+                    <span>Завантажити приклад</span>
                   </Button>
                 </div>
               </div>
             ) : urgentTasks.length === 0 ? (
               <EmptyState
-                icon="dashboard"
+                icon="checkCircle"
                 headingLevel="h3"
                 title="Нічого не горить"
                 description="Активних незахищених дедлайнів зараз немає — усі завдання здані або захищені."

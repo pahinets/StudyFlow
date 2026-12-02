@@ -150,7 +150,7 @@ export function DataManagementCard() {
         </Button>
 
         <Button variant="secondary" disabled={isReadingFile} onClick={handleLoadSeedClick}>
-          <Icon name="subjects" size={16} />
+          <Icon name="sparkles" size={16} />
           <span>Завантажити приклад</span>
         </Button>
 

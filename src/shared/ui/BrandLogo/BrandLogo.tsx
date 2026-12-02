@@ -17,6 +17,7 @@ export function BrandLogo({ size = 32, className }: BrandLogoProps) {
       width={size}
       height={size}
       fill="none"
+      shapeRendering="geometricPrecision"
       aria-hidden="true"
       focusable="false"
       className={className}
@@ -42,15 +43,21 @@ export function BrandLogo({ size = 32, className }: BrandLogoProps) {
       <rect width="64" height="64" rx="15" fill={`url(#${bgId})`} />
       <rect width="64" height="64" rx="15" fill={`url(#${glowId})`} />
       <path
-        d="M14 35.5C14 34.12 15.12 33.1 16.48 33.34C21.2 34.16 26.2 35.58 30.4 37.5V51C26.1 49.05 21.1 47.72 16.12 46.96C14.9 46.77 14 45.72 14 44.48V35.5Z"
+        d="M15.5 35.2C20.5 36.0 25.1 37.3 28.9 38.9V49.2C25.1 47.6 20.5 46.3 15.5 45.5Z"
         fill="#bfdbfe"
+        stroke="#bfdbfe"
+        strokeWidth="3"
+        strokeLinejoin="round"
       />
       <path
-        d="M50 35.5C50 34.12 48.88 33.1 47.52 33.34C42.8 34.16 37.8 35.58 33.6 37.5V51C37.9 49.05 42.9 47.72 47.88 46.96C49.1 46.77 50 45.72 50 44.48V35.5Z"
+        d="M48.5 35.2C43.5 36.0 38.9 37.3 35.1 38.9V49.2C38.9 47.6 43.5 46.3 48.5 45.5Z"
         fill="#ffffff"
+        stroke="#ffffff"
+        strokeWidth="3"
+        strokeLinejoin="round"
       />
       <path
-        d="M21.5 24.5 29 32 45 16"
+        d="M21.5 24 29 31.5 44.5 16"
         stroke="#ffffff"
         strokeWidth="6"
         strokeLinecap="round"

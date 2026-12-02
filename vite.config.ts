@@ -8,6 +8,7 @@ import { defineConfig } from 'vitest/config';
 export function resolveBasePath(
   command: 'build' | 'serve',
   env: Record<string, string | undefined> = process.env,
+  isPreview = false,
 ): string {
   const customBase = env.VITE_BASE_PATH?.trim();
   if (customBase) {
@@ -29,11 +30,11 @@ export function resolveBasePath(
     }
   }
 
-  return command === 'build' ? '/StudyFlow/' : '/';
+  return command === 'build' || isPreview ? '/StudyFlow/' : '/';
 }
 
-export default defineConfig(({ command }) => {
-  const base = resolveBasePath(command);
+export default defineConfig(({ command, isPreview }) => {
+  const base = resolveBasePath(command, process.env, Boolean(isPreview));
 
   return {
     base,

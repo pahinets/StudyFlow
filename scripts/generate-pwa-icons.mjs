@@ -74,7 +74,7 @@ function cubicPoint(p0, p1, p2, p3, t) {
   ];
 }
 
-function sampleCurve(p0, p1, p2, p3, steps = 20) {
+function sampleCurve(p0, p1, p2, p3, steps = 28) {
   const pts = [];
   for (let i = 1; i <= steps; i += 1) {
     pts.push(cubicPoint(p0, p1, p2, p3, i / steps));
@@ -82,38 +82,20 @@ function sampleCurve(p0, p1, p2, p3, steps = 20) {
   return pts;
 }
 
-const LEFT_PAGE_POLY = [
-  [14, 35.5],
-  ...sampleCurve([14, 35.5], [14, 34.12], [15.12, 33.1], [16.48, 33.34], 12),
-  ...sampleCurve([16.48, 33.34], [21.2, 34.16], [26.2, 35.58], [30.4, 37.5], 20),
-  [30.4, 51],
-  ...sampleCurve([30.4, 51], [26.1, 49.05], [21.1, 47.72], [16.12, 46.96], 20),
-  ...sampleCurve([16.12, 46.96], [14.9, 46.77], [14, 45.72], [14, 44.48], 12),
+// Inset core polygons matching favicon.svg & BrandLogo.tsx (stroked/dilated by 1.5 units for smooth corners)
+const LEFT_CORE_POLY = [
+  [15.5, 35.2],
+  ...sampleCurve([15.5, 35.2], [20.5, 36.0], [25.1, 37.3], [28.9, 38.9]),
+  [28.9, 49.2],
+  ...sampleCurve([28.9, 49.2], [25.1, 47.6], [20.5, 46.3], [15.5, 45.5]),
 ];
 
-const RIGHT_PAGE_POLY = [
-  [50, 35.5],
-  ...sampleCurve([50, 35.5], [50, 34.12], [48.88, 33.1], [47.52, 33.34], 12),
-  ...sampleCurve([47.52, 33.34], [42.8, 34.16], [37.8, 35.58], [33.6, 37.5], 20),
-  [33.6, 51],
-  ...sampleCurve([33.6, 51], [37.9, 49.05], [42.9, 47.72], [47.88, 46.96], 20),
-  ...sampleCurve([47.88, 46.96], [49.1, 46.77], [50, 45.72], [50, 44.48], 12),
+const RIGHT_CORE_POLY = [
+  [48.5, 35.2],
+  ...sampleCurve([48.5, 35.2], [43.5, 36.0], [38.9, 37.3], [35.1, 38.9]),
+  [35.1, 49.2],
+  ...sampleCurve([35.1, 49.2], [38.9, 47.6], [43.5, 46.3], [48.5, 45.5]),
 ];
-
-function pointInPolygon(x, y, poly) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i][0];
-    const yi = poly[i][1];
-    const xj = poly[j][0];
-    const yj = poly[j][1];
-    const intersect = yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
-    if (intersect) {
-      inside = !inside;
-    }
-  }
-  return inside;
-}
 
 function distToSegment(px, py, ax, ay, bx, by) {
   const abx = bx - ax;
@@ -125,19 +107,58 @@ function distToSegment(px, py, ax, ay, bx, by) {
   return Math.hypot(px - (ax + t * abx), py - (ay + t * aby));
 }
 
-function inRoundedRect(x, y, left, top, right, bottom, radius) {
-  const clampedX = Math.max(left + radius, Math.min(right - radius, x));
-  const clampedY = Math.max(top + radius, Math.min(bottom - radius, y));
-  return Math.hypot(x - clampedX, y - clampedY) <= radius;
+function signedDistPolygon(x, y, poly) {
+  let inside = false;
+  let minDist = Infinity;
+
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0];
+    const yi = poly[i][1];
+    const xj = poly[j][0];
+    const yj = poly[j][1];
+
+    const intersect = yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
+    if (intersect) {
+      inside = !inside;
+    }
+
+    const d = distToSegment(x, y, xj, yj, xi, yi);
+    if (d < minDist) {
+      minDist = d;
+    }
+  }
+
+  return inside ? -minDist : minDist;
+}
+
+function signedDistRoundedRect(x, y, cx, cy, halfW, halfH, radius) {
+  const qx = Math.abs(x - cx) - (halfW - radius);
+  const qy = Math.abs(y - cy) - (halfH - radius);
+  const outDist = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
+  const inDist = Math.min(Math.max(qx, qy), 0);
+  return outDist + inDist - radius;
+}
+
+function signedDistCheckmark(gx, gy) {
+  const d1 = distToSegment(gx, gy, 21.5, 24, 29, 31.5);
+  const d2 = distToSegment(gx, gy, 29, 31.5, 44.5, 16);
+  return Math.min(d1, d2) - 3.0;
 }
 
 function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function coverageFromSdf(sdfUnits, pxPerUnit) {
+  return clamp(0.5 - sdfUnits * pxPerUnit, 0, 1);
+}
+
 function sampleBackground(x64, y64) {
-  // Diagonal gradient matching favicon.svg: 0% #3b82f6 -> 52% #1d4ed8 -> 100% #172554
-  const proj = Math.max(0, Math.min(1, (x64 + y64) / 128));
+  const proj = clamp((x64 + y64) / 128, 0, 1);
   let r;
   let g;
   let b;
@@ -153,7 +174,6 @@ function sampleBackground(x64, y64) {
     b = lerp(216, 84, t);
   }
 
-  // Soft top-left radial glow (#93c5fd at 0.22 opacity)
   const distGlow = Math.hypot(x64 - 18, y64 - 14);
   if (distGlow < 28) {
     const glowAlpha = (1 - distGlow / 28) * 0.22;
@@ -165,89 +185,73 @@ function sampleBackground(x64, y64) {
   return [r, g, b];
 }
 
-function onCheckmark(gx, gy) {
-  const d1 = distToSegment(gx, gy, 21.5, 24.5, 29, 32);
-  const d2 = distToSegment(gx, gy, 29, 32, 45, 16);
-  return Math.min(d1, d2) <= 3.0;
-}
-
-function samplePixel(px, py, size, mode) {
-  const x64 = (px / size) * 64;
-  const y64 = (py / size) * 64;
-
-  if (mode === 'any' && !inRoundedRect(x64, y64, 0, 0, 64, 64, 15)) {
-    return null;
+function composite(dst, srcR, srcG, srcB, alpha) {
+  if (alpha <= 0) {
+    return;
   }
-
-  let [r, g, b] = sampleBackground(x64, y64);
-
-  const scale = mode === 'maskable' ? 0.76 : mode === 'apple' ? 0.9 : 1.0;
-  const gx = (x64 - 32) / scale + 32;
-  const gy = (y64 - 32) / scale + 32;
-
-  // Subtle drop shadow beneath emblem for depth
-  const sx = gx;
-  const sy = gy - 1.2;
-  const inShadow =
-    onCheckmark(sx, sy) ||
-    pointInPolygon(sx, sy, LEFT_PAGE_POLY) ||
-    pointInPolygon(sx, sy, RIGHT_PAGE_POLY);
-  if (inShadow) {
-    r = lerp(r, 15, 0.18);
-    g = lerp(g, 23, 0.18);
-    b = lerp(b, 42, 0.18);
-  }
-
-  if (onCheckmark(gx, gy) || pointInPolygon(gx, gy, RIGHT_PAGE_POLY)) {
-    return [255, 255, 255, 255];
-  }
-
-  if (pointInPolygon(gx, gy, LEFT_PAGE_POLY)) {
-    return [191, 219, 254, 255]; // #bfdbfe
-  }
-
-  return [r, g, b, 255];
+  dst[0] = lerp(dst[0], srcR, alpha);
+  dst[1] = lerp(dst[1], srcG, alpha);
+  dst[2] = lerp(dst[2], srcB, alpha);
 }
 
 function renderIcon(size, mode) {
   const rgba = Buffer.alloc(size * size * 4);
-  const sub = 4;
-  const totalSamples = sub * sub;
+  const scale = mode === 'maskable' ? 0.76 : mode === 'apple' ? 0.9 : 1.0;
+  const pxPerUnit64 = size / 64;
+  const pxPerUnitEmblem = (size / 64) * scale;
 
   for (let y = 0; y < size; y += 1) {
-    for (let x = 0; x < size; x += 1) {
-      let rAcc = 0;
-      let gAcc = 0;
-      let bAcc = 0;
-      let aAcc = 0;
+    const xCenterOffset = y + 0.5;
+    const y64 = (xCenterOffset / size) * 64;
+    const gy = (y64 - 32) / scale + 32;
 
-      for (let sy = 0; sy < sub; sy += 1) {
-        const py = y + (sy + 0.5) / sub;
-        for (let sx = 0; sx < sub; sx += 1) {
-          const px = x + (sx + 0.5) / sub;
-          const sample = samplePixel(px, py, size, mode);
-          if (sample) {
-            rAcc += sample[0] * (sample[3] / 255);
-            gAcc += sample[1] * (sample[3] / 255);
-            bAcc += sample[2] * (sample[3] / 255);
-            aAcc += sample[3];
-          }
-        }
+    for (let x = 0; x < size; x += 1) {
+      const x64 = ((x + 0.5) / size) * 64;
+      const gx = (x64 - 32) / scale + 32;
+
+      let outerAlpha = 1;
+      if (mode === 'any') {
+        const badgeSdf = signedDistRoundedRect(x64, y64, 32, 32, 32, 32, 15);
+        outerAlpha = coverageFromSdf(badgeSdf, pxPerUnit64);
       }
 
       const idx = (y * size + x) * 4;
-      if (aAcc === 0) {
+      if (outerAlpha <= 0) {
         rgba[idx] = 0;
         rgba[idx + 1] = 0;
         rgba[idx + 2] = 0;
         rgba[idx + 3] = 0;
-      } else {
-        const norm = aAcc / 255;
-        rgba[idx] = Math.round(rAcc / norm);
-        rgba[idx + 1] = Math.round(gAcc / norm);
-        rgba[idx + 2] = Math.round(bAcc / norm);
-        rgba[idx + 3] = Math.round(aAcc / totalSamples);
+        continue;
       }
+
+      const color = sampleBackground(x64, y64);
+
+      // Soft drop shadow beneath book + checkmark
+      const sx = gx;
+      const sy = gy - 1.1;
+      const shadowSdf = Math.min(
+        signedDistCheckmark(sx, sy),
+        signedDistPolygon(sx, sy, LEFT_CORE_POLY) - 1.5,
+        signedDistPolygon(sx, sy, RIGHT_CORE_POLY) - 1.5,
+      );
+      const shadowCov = coverageFromSdf(shadowSdf, pxPerUnitEmblem * 0.65) * 0.18;
+      composite(color, 15, 23, 42, shadowCov);
+
+      // Left open book page (#bfdbfe)
+      const leftSdf = signedDistPolygon(gx, gy, LEFT_CORE_POLY) - 1.5;
+      const leftCov = coverageFromSdf(leftSdf, pxPerUnitEmblem);
+      composite(color, 191, 219, 254, leftCov);
+
+      // Right open book page + rising checkmark (#ffffff)
+      const rightSdf = signedDistPolygon(gx, gy, RIGHT_CORE_POLY) - 1.5;
+      const checkSdf = signedDistCheckmark(gx, gy);
+      const fgCov = coverageFromSdf(Math.min(rightSdf, checkSdf), pxPerUnitEmblem);
+      composite(color, 255, 255, 255, fgCov);
+
+      rgba[idx] = Math.round(clamp(color[0], 0, 255));
+      rgba[idx + 1] = Math.round(clamp(color[1], 0, 255));
+      rgba[idx + 2] = Math.round(clamp(color[2], 0, 255));
+      rgba[idx + 3] = Math.round(outerAlpha * 255);
     }
   }
 
