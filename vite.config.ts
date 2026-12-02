@@ -41,7 +41,7 @@ export default defineConfig(({ command }) => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
+        includeAssets: ['favicon.svg', 'icons/favicon-32x32.png', 'icons/apple-touch-icon.png'],
         manifest: {
           name: 'StudyFlow — Планувальник навчання',
           short_name: 'StudyFlow',

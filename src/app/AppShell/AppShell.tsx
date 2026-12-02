@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Icon, type IconName } from '../../shared/ui';
+import { BrandLogo, Icon, type IconName } from '../../shared/ui';
 import { ThemeSwitcher } from '../ThemeSwitcher/ThemeSwitcher';
 import styles from './AppShell.module.css';
 
@@ -28,9 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <aside className={styles.sidebar} aria-label="Бічна панель">
         <div className={styles.sidebarBrand}>
-          <span className={styles.brandMark} aria-hidden="true">
-            SF
-          </span>
+          <BrandLogo size={32} className={styles.brandLogo} />
           <span className={styles.brandName}>StudyFlow</span>
         </div>
 
@@ -63,9 +61,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className={styles.contentColumn}>
         <header className={styles.mobileHeader}>
           <div className={styles.mobileBrand}>
-            <span className={styles.brandMark} aria-hidden="true">
-              SF
-            </span>
+            <BrandLogo size={32} className={styles.brandLogo} />
             <span className={styles.brandName}>StudyFlow</span>
           </div>
           <ThemeSwitcher compact />

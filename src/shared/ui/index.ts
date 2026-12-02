@@ -1,4 +1,5 @@
 export { Badge, type BadgeTone } from './Badge/Badge';
+export { BrandLogo } from './BrandLogo/BrandLogo';
 export { Button, type ButtonVariant } from './Button/Button';
 export { Card } from './Card/Card';
 export { ColorPicker } from './ColorPicker/ColorPicker';
