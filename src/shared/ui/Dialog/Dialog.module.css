@@ -61,3 +61,13 @@
 .body {
   padding: var(--space-5);
 }
+
+@media (max-width: 359px) {
+  .header {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .body {
+    padding: var(--space-4);
+  }
+}

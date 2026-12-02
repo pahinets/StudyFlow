@@ -67,3 +67,9 @@
   box-shadow: var(--shadow-sm);
   font-weight: var(--weight-semibold);
 }
+
+@media (max-width: 359px) {
+  .toolbar {
+    padding: var(--space-3);
+  }
+}
