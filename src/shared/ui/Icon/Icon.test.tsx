@@ -16,15 +16,13 @@ describe('Icon and BrandLogo', () => {
     }
   });
 
-  it('renders BrandLogo with unique gradient IDs per instance', () => {
-    const { container } = render(
-      <div>
-        <BrandLogo size={32} />
-        <BrandLogo size={32} />
-      </div>,
-    );
-    const gradients = container.querySelectorAll('linearGradient');
-    expect(gradients).toHaveLength(2);
-    expect(gradients[0]?.id).not.toBe(gradients[1]?.id);
+  it('renders BrandLogo as flat 2D vector geometry without gradients', () => {
+    const { container } = render(<BrandLogo size={32} />);
+    const svg = container.querySelector('svg');
+    expect(svg).not.toBeNull();
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelectorAll('linearGradient, radialGradient')).toHaveLength(0);
+    expect(svg?.querySelectorAll('rect').length).toBeGreaterThanOrEqual(2);
+    expect(svg?.querySelectorAll('path').length).toBeGreaterThanOrEqual(2);
   });
 });
